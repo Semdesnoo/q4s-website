@@ -39,7 +39,7 @@ export function autoReplyEmail(opts: { firstName: string; vacancyTitle?: string 
           </td></tr>
           <tr><td style="padding:24px 36px 28px;">
             <p style="margin:0; color:#9a9a9a; font-size:12px; line-height:1.6; border-top:1px solid #eeeeee; padding-top:18px;">
-              Q4S B.V. &middot; Arnhemseweg 12, 2994 LA Barendrecht, the Netherlands &middot; <a href="https://www.q4s.nl" style="color:#e8430a; text-decoration:none;">www.q4s.nl</a> &middot; info@q4s.nl
+              Q4S B.V. &middot; Driemanssteeweg 412, 3084 CB Rotterdam, the Netherlands &middot; <a href="https://www.q4s.nl" style="color:#e8430a; text-decoration:none;">www.q4s.nl</a> &middot; info@q4s.nl
             </p>
           </td></tr>
         </table>

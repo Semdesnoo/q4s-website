@@ -1,7 +1,7 @@
 # Q4S B.V.
 > Technical Talent for Your Projects
 
-Q4S B.V. is a specialised technical recruitment and project partner agency founded in 2015, headquartered in Barendrecht, Netherlands. We connect highly qualified QA/QC professionals, NDT inspectors, source inspectors, welding specialists, and technical engineers with complex industrial and infrastructure projects in the Netherlands and internationally.
+Q4S B.V. is a specialised technical recruitment and project partner agency founded in 2015, headquartered in Rotterdam, Netherlands. We connect highly qualified QA/QC professionals, NDT inspectors, source inspectors, welding specialists, and technical engineers with complex industrial and infrastructure projects in the Netherlands and internationally.
 
 Our core philosophy is Quality Force: the right person in the right place makes the difference between a good project and an outstanding one.
 
@@ -52,7 +52,7 @@ Oil & Gas, Offshore & Marine, Petrochemicals, Energy & Utilities, Shipbuilding, 
 
 ## Contact
 
-- Address: Arnhemseweg 12, 2994LA Barendrecht, Netherlands
+- Address: Driemanssteeweg 412, 3084 CB Rotterdam, Netherlands
 - Email: info@q4s.nl
 - Phone: +31 (0) 85 782 6818
 - Website: https://www.q4s.nl

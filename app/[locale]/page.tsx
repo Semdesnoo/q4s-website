@@ -425,7 +425,7 @@ export default function HomePage({
         <div className="max-w-[1280px] mx-auto px-6 py-10">
           <div className="flex items-center justify-center mb-6">
             <a
-              href="https://maps.app.goo.gl/tYQRY1YnbHcG8aBR7"
+              href="https://www.google.com/maps/search/?api=1&query=Driemanssteeweg+412%2C+3084+CB+Rotterdam"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[11px] sm:text-sm font-semibold uppercase tracking-[0.15em] text-white/70 hover:text-white transition-colors flex items-center gap-1"
@@ -436,7 +436,7 @@ export default function HomePage({
         </div>
         <div className="w-full h-[400px] relative">
           <iframe
-            src={`https://maps.google.com/maps?q=51.8593938,4.51334&output=embed&hl=${locale === "nl" ? "nl" : "en"}&z=16`}
+            src={`https://maps.google.com/maps?q=Driemanssteeweg+412,+3084+CB+Rotterdam&output=embed&hl=${locale === "nl" ? "nl" : "en"}&z=16`}
             width="100%"
             height="100%"
             className="map-iframe"

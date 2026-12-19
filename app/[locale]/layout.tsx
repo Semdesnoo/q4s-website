@@ -116,23 +116,23 @@ export default async function LocaleLayout({
     foundingDate: "2015",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Arnhemseweg 12",
+      streetAddress: "Driemanssteeweg 412",
       // Mét spatie — dat is de notatie die KvK, Google Business Profile en
       // telefoonboek.nl hanteren. NAP-consistentie telt voor lokale rankings.
-      postalCode: "2994 LA",
-      addressLocality: "Barendrecht",
+      postalCode: "3084 CB",
+      addressLocality: "Rotterdam",
       addressRegion: "Zuid-Holland",
       addressCountry: "NL",
     },
-    // Exact de coördinaten uit de Maps-embed op de homepage (page.tsx) — die
-    // komen uit het Google Business Profile zelf. Schema en GBP moeten letterlijk
+    // Coördinaten van Driemanssteeweg 412 (OpenStreetMap, verhuizing dec 2026).
+    // Zodra het Google Business Profile verhuisd is: GBP-coördinaten hier overnemen. Schema en GBP moeten letterlijk
     // gelijk zijn; een eigen geocoding-gok maakt het signaal juist zwakker.
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 51.8593938,
-      longitude: 4.51334,
+      latitude: 51.8628948,
+      longitude: 4.4697805,
     },
-    hasMap: "https://maps.app.goo.gl/tYQRY1YnbHcG8aBR7",
+    hasMap: "https://www.google.com/maps/search/?api=1&query=Driemanssteeweg+412%2C+3084+CB+Rotterdam",
     identifier: [
       { "@type": "PropertyValue", name: "KvK", value: "69073287" },
     ],
@@ -152,7 +152,7 @@ export default async function LocaleLayout({
     },
     // Zonder sameAs kan Google Q4S niet als entiteit herkennen. De ?viewAsMember-
     // parameter is een sessieparameter en hoort er niet in.
-    // De cid-URL is het Google Business Profile op Arnhemseweg 12 (door Q4S
+    // De cid-URL is het Google Business Profile van Q4S (nu nog op het oude adres; na de verhuizing in GBP bijwerken) (door Q4S
     // bevestigd). Samen met `geo` en `hasMap` verwijzen alle lokale signalen
     // nu naar dezelfde vestiging.
     sameAs: [

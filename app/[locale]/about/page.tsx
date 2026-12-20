@@ -1,4 +1,5 @@
 import { use } from "react";
+import RelatedArticles from "@/components/RelatedArticles";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
@@ -23,7 +24,8 @@ export default function AboutPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  setRequestLocale(use(params).locale);
+  const { locale } = use(params);
+  setRequestLocale(locale);
 
   const t = useTranslations("about");
   const values = t.raw("values.items") as Array<{ title: string; desc: string }>;
@@ -144,6 +146,7 @@ export default function AboutPage({
           </div>
         </div>
       </section>
+      <RelatedArticles locale={locale} ids={["11", "7", "2"]} />
     </>
   );
 }

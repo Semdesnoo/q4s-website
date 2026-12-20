@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 
 interface Article {
   id: string;
+  slug: string;
   title: string;
   excerpt: string;
   date: string;
@@ -49,7 +50,7 @@ function ArticleCard({ article, readMore, catLabel, locale, index }: {
   return (
     <Link
       ref={ref}
-      href={{ pathname: "/news/[id]", params: { id: article.id } }}
+      href={{ pathname: "/news/[id]", params: { id: article.slug } }}
       className="group bg-white p-8 flex flex-col hover:bg-black hover:shadow-2xl transition-all duration-500"
       style={{
         opacity: visible ? 1 : 0,

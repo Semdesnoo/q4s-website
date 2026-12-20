@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { getArticles, newsPath } from "./lib/articles";
 
 const withNextIntl = createNextIntlPlugin();
 
@@ -15,6 +16,16 @@ const nextConfig: NextConfig = {
   },
   // Verbergt de `X-Powered-By: Next.js`-header — onnodige informatie over de stack.
   poweredByHeader: false,
+  // Oude nummer-URL's van blogs (/nl/nieuws/3) blijven werken en geven hun linkwaarde door.
+  async redirects() {
+    return ["nl", "en"].flatMap((l) =>
+      getArticles(l).map((a) => ({
+        source: l === "nl" ? `/nl/nieuws/${a.id}` : `/en/news/${a.id}`,
+        destination: newsPath(l, a.slug),
+        permanent: true,
+      }))
+    );
+  },
   async headers() {
     return [
       {

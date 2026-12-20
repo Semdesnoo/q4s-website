@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import RelatedArticles from "@/components/RelatedArticles";
 import type { Metadata } from "next";
 import UploadCvForm from "@/components/UploadCvForm";
 import EmployerForm from "@/components/EmployerForm";
@@ -175,6 +176,7 @@ export default async function UploadCvPage({
           />
         </div>
       </section>
+      <RelatedArticles locale={locale} ids={["9", "8", "7"]} />
     </>
   );
 }

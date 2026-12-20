@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { vacancies } from "@/lib/vacancies";
 import { fetchFeedVacancies } from "@/lib/vacancy-feed";
 import { SITE_URL } from "@/lib/site";
+import { getArticles, articleById, newsPath } from "@/lib/articles";
 
 const base = SITE_URL;
 
@@ -33,14 +34,6 @@ const staticRoutes: SitemapEntry[] = [
   { nl: "/nl/cv-uploaden", en: "/en/upload-cv",   priority: 0.6,  changeFrequency: "monthly", lastModified: "2026-07-27" },
 ];
 
-const newsArticles = [
-  { id: "1", date: "2026-03-15" },
-  { id: "2", date: "2026-02-28" },
-  { id: "3", date: "2026-02-10" },
-  { id: "4", date: "2026-01-20" },
-  { id: "5", date: "2026-01-05" },
-  { id: "6", date: "2025-12-18" },
-];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const feedVacancies = await fetchFeedVacancies();
@@ -125,30 +118,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     );
   }
 
-  for (const article of newsArticles) {
+  for (const a of getArticles("nl")) {
+    const en = articleById("en", a.id);
     const alternates = {
       languages: {
-        "x-default": `${base}/nl/nieuws/${article.id}`,
-        nl: `${base}/nl/nieuws/${article.id}`,
-        en: `${base}/en/news/${article.id}`,
+        "x-default": `${base}${newsPath("nl", a.slug)}`,
+        nl: `${base}${newsPath("nl", a.slug)}`,
+        ...(en && { en: `${base}${newsPath("en", en.slug)}` }),
       },
     };
-    entries.push(
-      {
-        url: `${base}/nl/nieuws/${article.id}`,
-        lastModified: new Date(article.date),
-        priority: 0.6,
-        changeFrequency: "monthly",
-        alternates,
-      },
-      {
-        url: `${base}/en/news/${article.id}`,
-        lastModified: new Date(article.date),
-        priority: 0.6,
-        changeFrequency: "monthly",
-        alternates,
-      }
-    );
+    const lastModified = new Date(a.updated ?? a.date);
+    entries.push({ url: `${base}${newsPath("nl", a.slug)}`, lastModified, priority: 0.7, changeFrequency: "monthly", alternates });
+    if (en) entries.push({ url: `${base}${newsPath("en", en.slug)}`, lastModified, priority: 0.6, changeFrequency: "monthly", alternates });
   }
 
   return entries;

@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import RelatedArticles from "@/components/RelatedArticles";
 import type { Metadata } from "next";
 import VacanciesClient from "@/components/VacanciesClient";
 import { fetchFeedVacancies } from "@/lib/vacancy-feed";
@@ -113,6 +114,7 @@ export default async function VacanciesPage({
           openApplicationButton: t("openApplication.button"),
         }}
       />
+      <RelatedArticles locale={locale} ids={["9", "7", "8"]} />
     </>
   );
 }

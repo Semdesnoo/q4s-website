@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import NewsClient from "@/components/NewsClient";
 import { pageMetadata } from "@/lib/seo";
+import { getArticles } from "@/lib/articles";
 
 export async function generateMetadata({
   params,
@@ -20,14 +21,8 @@ export default async function NewsPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "news" });
-  const articles = t.raw("articles") as Array<{
-    id: string;
-    title: string;
-    excerpt: string;
-    date: string;
-    category: string;
-    readTime: string;
-  }>;
+  // Zonder content/faq: die horen niet in de client-bundle.
+  const articles = getArticles(locale).map(({ id, slug, title, excerpt, date, category, readTime }) => ({ id, slug, title, excerpt, date, category, readTime }));
 
   return (
     <>

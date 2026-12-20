@@ -6,11 +6,11 @@ Bron van waarheid voor titles/descriptions: `messages/{nl,en}.json` → `seo.*` 
 
 | Pagina | Hoofdzoekwoord | Neven-zoekwoorden |
 |---|---|---|
-| `/nl` | technische detachering | technische werving, detacheringsbureau techniek, QA/QC specialisten |
+| `/nl` | technisch uitzendbureau | technische detachering, uitzendbureau techniek, technisch personeel |
 | `/nl/diensten` | technisch personeel inhuren | detachering technisch personeel, werving en selectie techniek, NDT consultancy, source inspection |
 | `/nl/vacatures` | vacature QA/QC inspecteur | vacature NDT inspecteur, vacature lasinspecteur, vacatures staalbouw, ZZP opdracht inspecteur |
-| `/nl/over-ons` | technisch detacheringsbureau Barendrecht | detacheringsbureau regio Rotterdam |
-| `/nl/contact` | Q4S Barendrecht | technische detachering Barendrecht / Rotterdam |
+| `/nl/over-ons` | technisch uitzendbureau Rotterdam | detacheringsbureau Rotterdam |
+| `/nl/contact` | Q4S Rotterdam | technisch uitzendbureau Rotterdam |
 | `/nl/onze-aanpak` | technisch personeel werven | hoe werkt detachering |
 | `/nl/cv-uploaden` | werk als QA/QC inspecteur | NDT inspecteur werk, lasinspecteur werk, cv uploaden techniek |
 | `/nl/vacatures/<slug>` | "<functietitel> vacature" | functie + plaats (staat automatisch in de title) |
@@ -66,7 +66,7 @@ opleiding, cursus, salaris, cao, stage, gratis, wat is, betekenis, auto, apk, bo
 5. Na 2–4 weken: **Prestaties** → tab **Zoekopdrachten** laat zien op welke zoekwoorden Q4S echt verschijnt. Deze lijst bijwerken op basis van die data.
 
 Ook doen: **Google Bedrijfsprofiel** (business.google.com) claimen/aanvullen met dezelfde naam, adres en telefoonnummer als de site:
-Q4S B.V., Arnhemseweg 12, 2994 LA Barendrecht, +31 (0) 85 782 6818. Categorie: *Detacheringsbureau* / *Uitzendbureau*.
+Q4S B.V., Driemanssteeweg 412, 3084 CB Rotterdam, +31 (0) 85 782 6818. Categorie: *Detacheringsbureau* / *Uitzendbureau*.
 
 ## 4. Nog open (grootste volgende winst)
 
@@ -74,3 +74,7 @@ Zie `SEO-ROADMAP.md`. Grootste resterende hefbomen:
 - Aparte landingspagina's per dienst (detachering, werving, NDT-inspecteur, opdrachtgevers), 700–1.000 woorden elk.
 - H1's met zoekwoord (nu "Onze Diensten", "Over Q4S", ...) — visuele wijziging, vraagt akkoord.
 - Echte foto's (team, inspecteurs aan het werk) voor Google Afbeeldingen en vertrouwen.
+
+## 5. Kennisbank (dec 2026)
+
+11 artikelen in `messages/*.json` -> `news.articles` (velden: id, slug, title, metaDescription, excerpt, date, updated, category, readTime, content, faq). Links in content: `[anker](/services)` of `[anker](/news/<id>)`. Oude `/nieuws/<nummer>` redirecten 308 naar de slug (next.config.ts). Kennisblokken (`RelatedArticles`) op diensten, vacatures, cv-uploaden, onze-aanpak, over-ons. Pijlers: technisch-uitzendbureau, uitzenden-detacheren-zzp-techniek, technisch-uitzendbureau-rotterdam, vacature-lasser-offshore-pijpfitter-monteur, personeel-inhuren-turnaround.

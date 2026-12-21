@@ -12,7 +12,6 @@ import Header from "@/components/Header";
 import { fetchFeedVacancies } from "@/lib/vacancy-feed";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
-import FloatingContact from "@/components/FloatingContact";
 import RecruiterCard from "@/components/RecruiterCard";
 
 const inter = Inter({
@@ -229,7 +228,6 @@ export default async function LocaleLayout({
       <body className="min-h-full flex flex-col antialiased">
         <NextIntlClientProvider messages={messages}>
           <ScrollToTop />
-          <FloatingContact />
           <RecruiterCard />
           <Header vacancyCount={(await fetchFeedVacancies()).length} />
           <main className="flex-1">{children}</main>

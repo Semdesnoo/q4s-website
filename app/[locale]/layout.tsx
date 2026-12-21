@@ -90,10 +90,11 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   const allMessages = await getMessages();
-  // Only send the "nav" namespace to the client — Header is the only client
-  // component that calls useTranslations(). All other client components
-  // receive their text as props from server components.
-  const messages = { nav: allMessages.nav };
+  // Only send what client components read via useTranslations(): "nav"
+  // (Header) and "footer.signup" (NewsletterSignup). Everything else is
+  // passed as props from server components.
+  const footer = allMessages.footer as Record<string, unknown>;
+  const messages = { nav: allMessages.nav, footer: { signup: footer.signup } };
 
   const organizationSchema = {
     "@context": "https://schema.org",

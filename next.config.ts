@@ -29,14 +29,16 @@ const nextConfig: NextConfig = {
   async redirects() {
     // Oude NL/EN-adressen (Next-site tot dec 2026) -> nieuwe pagina's.
     return [
-      ...["nl", "en"].flatMap((l) =>
-        OLD.flatMap(([from, to]) => [
-          { source: `/${l}/${from}`, destination: `/${to}/`, permanent: true },
-          { source: `/${l}/${from}/:rest*`, destination: `/${to}/`, permanent: true },
-        ])
-      ),
+      ...OLD.flatMap(([from, to]) => [
+        { source: `/nl/${from}`, destination: `/${to}/`, permanent: true },
+        { source: `/nl/${from}/:rest*`, destination: `/${to}/`, permanent: true },
+      ]),
+      // Oude Engelse slugs -> nieuwe Engelse pagina's (/en/ bestaat nu echt).
+      ...OLD.filter(([from, to]) => from !== to).flatMap(([from, to]) => [
+        { source: `/en/${from}`, destination: `/en/${to}/`, permanent: true },
+        { source: `/en/${from}/:rest*`, destination: `/en/${to}/`, permanent: true },
+      ]),
       { source: "/nl/:rest*", destination: "/", permanent: true },
-      { source: "/en/:rest*", destination: "/", permanent: true },
     ];
   },
   async rewrites() {

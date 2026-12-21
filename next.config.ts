@@ -1,8 +1,16 @@
 import type { NextConfig } from "next";
-import createNextIntlPlugin from "next-intl/plugin";
-import { getArticles, newsPath } from "./lib/articles";
 
-const withNextIntl = createNextIntlPlugin();
+// De site zelf is statisch (public/, gebouwd door q4s-preview/build.py met
+// Q4S_OUT=../q4s-website/public). Next levert alleen nog de formulier-API's.
+const OLD: [string, string][] = [
+  ["over-ons", "over-ons"], ["about", "over-ons"],
+  ["diensten", "diensten"], ["services", "diensten"],
+  ["onze-aanpak", "onze-aanpak"], ["way-we-work", "onze-aanpak"],
+  ["vacatures", "vacatures"], ["vacancies", "vacatures"],
+  ["cv-uploaden", "cv-uploaden"], ["upload-cv", "cv-uploaden"],
+  ["nieuws", "nieuws"], ["news", "nieuws"],
+  ["ndt", "ndt"], ["contact", "contact"],
+];
 
 const nextConfig: NextConfig = {
   images: {
@@ -16,15 +24,28 @@ const nextConfig: NextConfig = {
   },
   // Verbergt de `X-Powered-By: Next.js`-header — onnodige informatie over de stack.
   poweredByHeader: false,
-  // Oude nummer-URL's van blogs (/nl/nieuws/3) blijven werken en geven hun linkwaarde door.
+  // Relatieve links in de statische HTML werken alleen met /pad/ (map-URL's).
+  trailingSlash: true,
   async redirects() {
-    return ["nl", "en"].flatMap((l) =>
-      getArticles(l).map((a) => ({
-        source: l === "nl" ? `/nl/nieuws/${a.id}` : `/en/news/${a.id}`,
-        destination: newsPath(l, a.slug),
-        permanent: true,
-      }))
-    );
+    // Oude NL/EN-adressen (Next-site tot dec 2026) -> nieuwe pagina's.
+    return [
+      ...["nl", "en"].flatMap((l) =>
+        OLD.flatMap(([from, to]) => [
+          { source: `/${l}/${from}`, destination: `/${to}/`, permanent: true },
+          { source: `/${l}/${from}/:rest*`, destination: `/${to}/`, permanent: true },
+        ])
+      ),
+      { source: "/nl/:rest*", destination: "/", permanent: true },
+      { source: "/en/:rest*", destination: "/", permanent: true },
+    ];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", destination: "/index.html" },
+        { source: "/:path((?!api/|_next/|_vercel/)[^.]+)/", destination: "/:path/index.html" },
+      ],
+    };
   },
   async headers() {
     return [
@@ -46,4 +67,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withNextIntl(nextConfig);
+export default nextConfig;

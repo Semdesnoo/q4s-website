@@ -12,6 +12,21 @@ const OLD: [string, string][] = [
   ["ndt", "ndt"], ["contact", "contact"],
 ];
 
+// Artikelen [id, NL-slug, oude EN-slug]: oude adressen -> /nieuws/<slug>/.
+const ARTICLES: [string, string, string][] = [
+  ["11", "technisch-uitzendbureau-rotterdam", "technical-staffing-agency-rotterdam"],
+  ["10", "personeel-inhuren-turnaround", "turnaround-staffing"],
+  ["9", "vacature-lasser-offshore-pijpfitter-monteur", "offshore-petrochemical-welding-pipefitting-jobs"],
+  ["8", "uitzenden-detacheren-zzp-techniek", "temporary-staffing-secondment-freelance"],
+  ["7", "technisch-uitzendbureau", "technical-staffing-agency-netherlands"],
+  ["1", "ndt-inspecteur", "ndt-inspector-jobs"],
+  ["2", "personeel-offshore-olie-gas-wind", "offshore-staffing-oil-gas-wind"],
+  ["3", "source-inspection", "source-inspection"],
+  ["4", "technisch-recruiter-q4s", "technical-recruiter-q4s"],
+  ["5", "trends-technische-werving-2027", "technical-recruitment-trends-2027"],
+  ["6", "lasinspecteur", "welding-inspector"],
+];
+
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
@@ -28,7 +43,16 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   async redirects() {
     // Oude NL/EN-adressen (Next-site tot dec 2026) -> nieuwe pagina's.
+    const art = (src: string, dst: string) => [src, src + "/"].map((source) => ({ source, destination: dst, permanent: true }));
     return [
+      ...ARTICLES.flatMap(([id, nl, en]) => [
+        ...art(`/nieuws/${id}`, `/nieuws/${nl}/`), ...art(`/nl/nieuws/${id}`, `/nieuws/${nl}/`),
+        ...art(`/nl/nieuws/${nl}`, `/nieuws/${nl}/`), ...art(`/en/news/${en}`, `/en/nieuws/${nl}/`),
+        ...art(`/en/news/${id}`, `/en/nieuws/${nl}/`), ...art(`/en/nieuws/${id}`, `/en/nieuws/${nl}/`),
+        ...art(`/de/nieuws/${id}`, `/de/nieuws/${nl}/`),
+      ]),
+      // Vacatures hielden hun slug.
+      ...art("/nl/vacatures/:slug", "/vacatures/:slug/"), ...art("/en/vacancies/:slug", "/en/vacatures/:slug/"),
       ...OLD.flatMap(([from, to]) => [
         { source: `/nl/${from}`, destination: `/${to}/`, permanent: true },
         { source: `/nl/${from}/:rest*`, destination: `/${to}/`, permanent: true },

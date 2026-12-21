@@ -993,7 +993,22 @@
     },
     "copyright": "© {year} Q4S B.V. Alle rechten voorbehouden.",
     "privacy": "Privacybeleid",
-    "terms": "Algemene Voorwaarden"
+    "terms": "Algemene Voorwaarden",
+    "signup": {
+      "label": "Vacature-alert & nieuwsbrief",
+      "title": "Nieuwe vacatures direct in je inbox.",
+      "body": "Als eerste weten wanneer er een project in jouw vak opengaat. Geen spam, afmelden met één klik.",
+      "email": "E-mailadres",
+      "placeholder": "jouw@email.nl",
+      "submit": "Aanmelden",
+      "sending": "Bezig…",
+      "alerts": "Vacature-alerts",
+      "newsletter": "Nieuwsbrief (maandelijks)",
+      "pickOne": "Kies vacature-alerts of de nieuwsbrief.",
+      "success": "Gelukt! Je staat op de lijst. Je hoort van ons zodra er iets nieuws is.",
+      "error": "Aanmelden lukte niet. Probeer het later opnieuw of mail info@q4s.nl.",
+      "privacy": "We gebruiken je e-mailadres alleen hiervoor. Afmelden kan altijd."
+    }
   },
   "notFound": {
     "label": "404",

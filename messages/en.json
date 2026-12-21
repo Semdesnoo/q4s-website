@@ -1005,7 +1005,22 @@
     },
     "copyright": "© {year} Q4S B.V. All rights reserved.",
     "privacy": "Privacy Policy",
-    "terms": "Terms & Conditions"
+    "terms": "Terms & Conditions",
+    "signup": {
+      "label": "Job alerts & newsletter",
+      "title": "New vacancies straight to your inbox.",
+      "body": "Be the first to know when a project in your trade opens up. No spam, unsubscribe in one click.",
+      "email": "Email address",
+      "placeholder": "you@email.com",
+      "submit": "Sign up",
+      "sending": "Sending…",
+      "alerts": "Job alerts",
+      "newsletter": "Newsletter (monthly)",
+      "pickOne": "Choose job alerts or the newsletter.",
+      "success": "Done! You're on the list. We'll let you know as soon as there's something new.",
+      "error": "Sign-up failed. Please try again later or email info@q4s.nl.",
+      "privacy": "We only use your email address for this. You can unsubscribe at any time."
+    }
   },
   "notFound": {
     "label": "404",

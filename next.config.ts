@@ -63,6 +63,12 @@ const nextConfig: NextConfig = {
           // (max-age=63072000). Een eigen header zou die overschrijven.
         ],
       },
+      {
+        // ponytail: bestandsnamen hebben geen hash, dus 1 dag vers + 30 dagen
+        // stale-while-revalidate (wijziging zichtbaar na 1 dag of eerder in de achtergrond).
+        source: "/:dir(assets|pimg|media|logos|team)/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }],
+      },
     ];
   },
 };

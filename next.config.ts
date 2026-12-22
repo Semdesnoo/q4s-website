@@ -12,6 +12,12 @@ const OLD: [string, string][] = [
   ["ndt", "ndt"], ["contact", "contact"],
 ];
 
+// Adressen van de site van voor 2026 (bron: Wayback Machine). "" = homepage.
+const LEGACY: [string, string][] = [
+  ["ndt-1", "ndt"], ["kicontact", "contact"], ["aanmelden", "cv-uploaden"], ["downloads", "over-ons"],
+  ["welkom", ""], ["vervolg", ""], ["fotosq4s", ""], ["q4s20april2011", ""],
+];
+
 // Artikelen [id, NL-slug, oude EN-slug]: oude adressen -> /nieuws/<slug>/.
 const ARTICLES: [string, string, string][] = [
   ["11", "technisch-uitzendbureau-rotterdam", "technical-staffing-agency-rotterdam"],
@@ -63,6 +69,13 @@ const nextConfig: NextConfig = {
         { source: `/en/${from}/:rest*`, destination: `/en/${to}/`, permanent: true },
       ]),
       { source: "/nl/:rest*", destination: "/", permanent: true },
+      // Nog oudere adressen zonder taal (/services, /about.html, ...): Google kent ze nog.
+      ...ARTICLES.flatMap(([id, nl, en]) => [...art(`/news/${id}`, `/nieuws/${nl}/`), ...art(`/news/${en}`, `/nieuws/${nl}/`)]),
+      ...art("/vacancies/:slug", "/vacatures/:slug/"),
+      ...["ndt", "contact"].map((s) => ({ source: `/${s}.html`, destination: `/${s}/`, permanent: true })),
+      ...[...OLD.filter(([from, to]) => from !== to), ...LEGACY].flatMap(([from, to]) => [
+        ...art(`/${from}`, to ? `/${to}/` : "/"), { source: `/${from}.html`, destination: to ? `/${to}/` : "/", permanent: true },
+      ]),
     ];
   },
   async rewrites() {

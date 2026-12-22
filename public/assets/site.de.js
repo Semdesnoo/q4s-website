@@ -164,7 +164,7 @@ addEventListener("load",()=>{const v=document.getElementById("hv");if(!v)return;
   f.querySelector("#wz-sum").innerHTML=r.filter(x=>x[1].trim()&&!/^Kies/.test(x[1])).map(([a,b])=>`<b>${a}</b>${b.replace(/</g,"&lt;")}`).join("<br>")};
  f.querySelectorAll("select").forEach(s=>s.required=true);
  f.addEventListener("submit",e=>{e.preventDefault();if(!ok())return;
-  const ts=f.querySelector(".cf-turnstile");if(ts&&window.turnstile&&!turnstile.getResponse(ts))return;
+  const ts=f.querySelector(".cf-turnstile");if(ts&&!(window.turnstile&&turnstile.getResponse(ts)))return;
   const b=f.querySelector("button[type=submit]");b.disabled=true;
   q4sSend(f).then(ok=>{b.disabled=false;if(!ok)return;
   f.querySelector("[data-name]").textContent=val("voornaam")?", "+val("voornaam"):"";
@@ -207,7 +207,7 @@ document.querySelectorAll("form[data-api]:not(#wz)").forEach(f=>{
  f.addEventListener("submit",async e=>{e.preventDefault();const n=f.querySelector(".note");
   if(f.classList.contains("ft-form")&&!f.querySelector("[name=alerts]:checked,[name=nieuwsbrief]:checked")){n.hidden=false;n.classList.add("err");n.textContent="Wähle Job-Alerts oder den Newsletter.";return}
   const ts=f.querySelector(".cf-turnstile"),v=f.querySelector(".verify");
-  if(ts&&window.turnstile&&!turnstile.getResponse(ts)){if(v)v.hidden=false;return}
+  if(ts&&!(window.turnstile&&turnstile.getResponse(ts))){if(v)v.hidden=false;return}
   if(v)v.hidden=true;const b=f.querySelector("button[type=submit]");b.disabled=true;
   if(await q4sSend(f))f.reset();b.disabled=false});
 });

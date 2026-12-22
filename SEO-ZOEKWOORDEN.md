@@ -78,3 +78,19 @@ Zie `SEO-ROADMAP.md`. Grootste resterende hefbomen:
 ## 5. Kennisbank (dec 2026)
 
 11 artikelen in `messages/*.json` -> `news.articles` (velden: id, slug, title, metaDescription, excerpt, date, updated, category, readTime, content, faq). Links in content: `[anker](/services)` of `[anker](/news/<id>)`. Oude `/nieuws/<nummer>` redirecten 308 naar de slug (next.config.ts). Kennisblokken (`RelatedArticles`) op diensten, vacatures, cv-uploaden, onze-aanpak, over-ons. Pijlers: technisch-uitzendbureau, uitzenden-detacheren-zzp-techniek, technisch-uitzendbureau-rotterdam, vacature-lasser-offshore-pijpfitter-monteur, personeel-inhuren-turnaround.
+
+## 6. Stand sinds 22 dec 2026 (statische site, vervangt de /nl-tabel hierboven)
+
+| Pagina | Hoofdzoekwoord |
+|---|---|
+| `/` | technisch uitzendbureau |
+| `/diensten/` | technisch personeel inhuren |
+| `/diensten/detachering/` | technische detachering |
+| `/diensten/werving-en-selectie/` | werving en selectie techniek |
+| `/diensten/lassers-inhuren/` | lassers inhuren, pijpfitters inhuren |
+| `/diensten/qa-qc-inspecteur-inhuren/` | QA/QC-inspecteur inhuren, lasinspecteur inhuren |
+| `/ndt/` | NDT-inspecteurs inhuren |
+| `/over-ons/` | technisch detacheringsbureau Rotterdam |
+| `/vacatures/` | technische vacatures |
+
+Search Console: vraag indexering aan voor `/`, `/diensten/` en de vier dienstpagina's.

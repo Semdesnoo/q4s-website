@@ -87,7 +87,6 @@ Zie `SEO-ROADMAP.md`. Grootste resterende hefbomen:
 | `/diensten/` | technisch personeel inhuren |
 | `/diensten/detachering/` | technische detachering |
 | `/diensten/werving-en-selectie/` | werving en selectie techniek |
-| `/ndt/` | NDT-inspecteurs inhuren |
 | `/over-ons/` | technisch detacheringsbureau Rotterdam |
 | `/vacatures/` | technische vacatures |
 

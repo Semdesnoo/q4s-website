@@ -9,12 +9,12 @@ const OLD: [string, string][] = [
   ["vacatures", "vacatures"], ["vacancies", "vacatures"],
   ["cv-uploaden", "cv-uploaden"], ["upload-cv", "cv-uploaden"],
   ["nieuws", "nieuws"], ["news", "nieuws"],
-  ["ndt", "ndt"], ["contact", "contact"],
+  ["ndt", "diensten"], ["contact", "contact"],
 ];
 
 // Adressen van de site van voor 2026 (bron: Wayback Machine). "" = homepage.
 const LEGACY: [string, string][] = [
-  ["ndt-1", "ndt"], ["kicontact", "contact"], ["aanmelden", "cv-uploaden"], ["downloads", "over-ons"],
+  ["ndt-1", "diensten"], ["kicontact", "contact"], ["aanmelden", "cv-uploaden"], ["downloads", "over-ons"],
   ["welkom", ""], ["vervolg", ""], ["fotosq4s", ""], ["q4s20april2011", ""],
 ];
 
@@ -74,7 +74,8 @@ const nextConfig: NextConfig = {
       ...art("/vacancies/:slug", "/vacatures/:slug/"),
       // Dienstpagina's per vakgebied vervallen (dec 2026): Q4S presenteert zich algemeen.
       ...["", "/en", "/de"].flatMap((l) => ["lassers-inhuren", "qa-qc-inspecteur-inhuren"].flatMap((s) => art(`${l}/diensten/${s}`, `${l}/diensten/`))),
-      ...["ndt", "contact"].map((s) => ({ source: `/${s}.html`, destination: `/${s}/`, permanent: true })),
+      ...art("/de/ndt", "/de/diensten/"),
+      { source: "/contact.html", destination: "/contact/", permanent: true },
       ...[...OLD.filter(([from, to]) => from !== to), ...LEGACY].flatMap(([from, to]) => [
         ...art(`/${from}`, to ? `/${to}/` : "/"), { source: `/${from}.html`, destination: to ? `/${to}/` : "/", permanent: true },
       ]),

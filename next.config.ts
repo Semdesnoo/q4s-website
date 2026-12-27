@@ -72,6 +72,8 @@ const nextConfig: NextConfig = {
       // Nog oudere adressen zonder taal (/services, /about.html, ...): Google kent ze nog.
       ...ARTICLES.flatMap(([id, nl, en]) => [...art(`/news/${id}`, `/nieuws/${nl}/`), ...art(`/news/${en}`, `/nieuws/${nl}/`)]),
       ...art("/vacancies/:slug", "/vacatures/:slug/"),
+      // Dienstpagina's per vakgebied vervallen (dec 2026): Q4S presenteert zich algemeen.
+      ...["", "/en", "/de"].flatMap((l) => ["lassers-inhuren", "qa-qc-inspecteur-inhuren"].flatMap((s) => art(`${l}/diensten/${s}`, `${l}/diensten/`))),
       ...["ndt", "contact"].map((s) => ({ source: `/${s}.html`, destination: `/${s}/`, permanent: true })),
       ...[...OLD.filter(([from, to]) => from !== to), ...LEGACY].flatMap(([from, to]) => [
         ...art(`/${from}`, to ? `/${to}/` : "/"), { source: `/${from}.html`, destination: to ? `/${to}/` : "/", permanent: true },
